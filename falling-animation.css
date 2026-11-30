@@ -1,0 +1,74 @@
+#falling-particles {
+  contain: paint;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 10;
+}
+
+#invitation > section > :not(.hero-floral),
+.footer > * {
+  position: relative;
+  z-index: 11;
+}
+
+.falling-particle {
+  animation: falling-descent var(--fall-duration) linear forwards;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.falling-particle img {
+  display: block;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  width: 100%;
+  -webkit-user-drag: none;
+}
+
+.falling-particle--feather img {
+  filter: drop-shadow(0 1px 2px rgba(92, 72, 72, .18));
+}
+
+.falling-particle--petal img {
+  animation: petal-sway var(--sway-duration) ease-in-out infinite;
+}
+
+@keyframes falling-descent {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--start-y), 0) rotate(var(--rotation-start));
+  }
+  12% { opacity: var(--particle-opacity); }
+  25% {
+    transform: translate3d(var(--drift-1), var(--drop-1), 0) rotate(var(--rotation-1));
+  }
+  50% {
+    transform: translate3d(var(--drift-2), var(--drop-2), 0) rotate(var(--rotation-2));
+  }
+  75% {
+    transform: translate3d(var(--drift-3), var(--drop-3), 0) rotate(var(--rotation-3));
+  }
+  88% { opacity: var(--particle-opacity); }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-4), var(--drop-4), 0) rotate(var(--rotation-4));
+  }
+}
+
+@keyframes petal-sway {
+  0%, 100% { transform: rotate(-12deg) translateX(-3px); }
+  50% { transform: rotate(12deg) translateX(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #falling-particles { display: none; }
+}
